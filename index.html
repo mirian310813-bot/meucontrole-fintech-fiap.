@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel de controle de gastos pessoais do MeuControle.">
+  <title>Painel financeiro | MeuControle</title>
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="min-h-screen lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
+  <aside class="lateral px-5 py-5 lg:px-6 lg:py-9" aria-label="MeuControle">
+    <div class="flex items-center gap-3">
+      <img class="marca-imagem" src="imagens/meucontrole.webp" alt="" width="36" height="36">
+      <div>
+        <p class="marca">MeuControle</p>
+        <p class="marca-subtitulo">Finanças pessoais</p>
+      </div>
+    </div>
+    <nav class="mt-5 flex flex-wrap gap-2 lg:mt-10 lg:grid" aria-label="Seções do painel">
+      <a class="menu-ativo" href="#painel" aria-current="page">Painel</a>
+      <a href="#movimentacoes">Movimentações</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+  </aside>
+
+  <main id="painel" class="mx-auto w-full max-w-[85rem] px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
+    <header class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Painel financeiro</h1>
+        <p class="mt-2 texto-secundario">Acompanhe seus gastos e tome decisões com mais clareza.</p>
+      </div>
+      <div class="flex items-center gap-3 text-sm sm:flex-col sm:items-end">
+        <time class="texto-secundario" datetime="2026-10">Outubro de 2026</time>
+        <span class="perfil rounded-full px-3 py-1 font-semibold">Perfil MP</span>
+      </div>
+    </header>
+
+    <section class="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4" aria-labelledby="resumo">
+      <h2 id="resumo" class="sr-only">Resumo financeiro do mês</h2>
+      <div class="saldo rounded-2xl p-5">
+        <h3 class="text-sm font-semibold">Saldo disponível</h3>
+        <p class="mt-2 text-2xl font-bold tabular-nums">R$ 5.250,00</p>
+      </div>
+      <div class="receitas rounded-2xl p-5">
+        <h3 class="text-sm font-semibold">Receitas do mês</h3>
+        <p class="positivo mt-2 text-2xl font-bold tabular-nums">R$ 8.500,00</p>
+      </div>
+      <div class="despesas rounded-2xl p-5">
+        <h3 class="text-sm font-semibold">Despesas do mês</h3>
+        <p class="negativo mt-2 text-2xl font-bold tabular-nums">R$ 3.250,00</p>
+      </div>
+    </section>
+
+    <div class="mt-6 grid items-start gap-5 xl:grid-cols-[1.35fr_1fr]">
+      <section id="movimentacoes" class="cartao rounded-2xl p-5 sm:p-6" aria-labelledby="titulo-movimentacoes">
+        <h2 id="titulo-movimentacoes" class="text-lg font-bold">Movimentações recentes</h2>
+        <ul class="mt-2">
+          <li class="movimentacao flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <div><p class="font-semibold">Supermercado</p><p class="texto-secundario text-xs">Alimentação · <time datetime="2026-10-12">12/10/2026</time></p></div>
+            <p class="negativo text-sm font-bold tabular-nums">− R$ 285,00</p>
+          </li>
+          <li class="movimentacao flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <div><p class="font-semibold">Conta de energia</p><p class="texto-secundario text-xs">Moradia · <time datetime="2026-10-10">10/10/2026</time></p></div>
+            <p class="negativo text-sm font-bold tabular-nums">− R$ 198,00</p>
+          </li>
+          <li class="movimentacao flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <div><p class="font-semibold">Salário</p><p class="texto-secundario text-xs">Receitas · <time datetime="2026-10-05">05/10/2026</time></p></div>
+            <p class="positivo text-sm font-bold tabular-nums">+ R$ 8.500,00</p>
+          </li>
+          <li class="movimentacao flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <div><p class="font-semibold">Transporte</p><p class="texto-secundario text-xs">Mobilidade · <time datetime="2026-10-03">03/10/2026</time></p></div>
+            <p class="negativo text-sm font-bold tabular-nums">− R$ 120,00</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="orcamento" class="cartao rounded-2xl p-5 sm:p-6" aria-labelledby="titulo-orcamento">
+        <h2 id="titulo-orcamento" class="text-lg font-bold">Resumo do orçamento</h2>
+        <ul class="mt-4 grid gap-5">
+          <li>
+            <div class="flex flex-wrap justify-between gap-x-3 text-sm"><span>Alimentação</span><span class="texto-secundario">R$ 890,00</span></div>
+            <meter class="alimentacao mt-2" min="0" max="1300" value="890" aria-label="Alimentação, 890 reais de 1.300 reais">68%</meter>
+          </li>
+          <li>
+            <div class="flex flex-wrap justify-between gap-x-3 text-sm"><span>Moradia</span><span class="texto-secundario">R$ 1.400,00</span></div>
+            <meter class="moradia mt-2" min="0" max="1650" value="1400" aria-label="Moradia, 1.400 reais de 1.650 reais">85%</meter>
+          </li>
+          <li>
+            <div class="flex flex-wrap justify-between gap-x-3 text-sm"><span>Transporte</span><span class="texto-secundario">R$ 360,00</span></div>
+            <meter class="transporte mt-2" min="0" max="850" value="360" aria-label="Transporte, 360 reais de 850 reais">42%</meter>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <footer class="texto-secundario mt-6 text-xs">Projeto acadêmico FIAP · Dados demonstrativos</footer>
+  </main>
+</body>
+</html>
